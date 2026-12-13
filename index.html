@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHARDA TUTION CLASSES (STC)</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#080d19;color:#fff;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:22px 8%;
+  display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid #202a40;
+  background:#0c1322;
+}
+.logo{font-size:23px;font-weight:bold;color:#8b9cff}
+nav a{color:#c5cce0;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:75px 20px 45px}
+.hero h1{font-size:clamp(34px,6vw,58px);margin-bottom:15px}
+.hero h1 span{color:#8295ff}
+.hero p{color:#a6b1c8;font-size:16px;line-height:1.7}
+.search{
+  margin:28px auto;max-width:520px;width:90%;
+  display:flex;background:#151f32;
+  border:1px solid #293957;border-radius:12px;
+  padding:5px;
+}
+.search input{
+  flex:1;background:none;border:0;outline:0;
+  color:white;padding:13px;font-size:15px;min-width:0;
+}
+.search button{
+  background:#657cff;color:white;border:0;
+  border-radius:8px;padding:12px 18px;cursor:pointer;
+}
+.container{max-width:1150px;margin:auto;padding:25px 20px}
+.section-title{font-size:25px;margin:25px 0 18px}
+.subjects{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.subject{
+  background:linear-gradient(135deg,#172747,#111a2d);
+  padding:28px;border:1px solid #293958;
+  border-radius:17px;transition:.3s;
+}
+.subject:hover{transform:translateY(-5px);border-color:#8295ff}
+.subject .emoji{font-size:38px}
+.subject h2{margin:14px 0 8px}
+.subject p{color:#a8b4ca;font-size:14px;line-height:1.6}
+.chapters{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+}
+.chapter{
+  background:#111b2d;border:1px solid #24334d;
+  padding:18px;border-radius:13px;
+}
+.chapter h3{font-size:16px;margin-bottom:8px}
+.chapter p{font-size:12px;color:#a8b4ca;margin-bottom:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions a{
+  text-decoration:none;padding:9px 13px;
+  background:#283c66;color:white;border-radius:7px;
+  font-size:13px;
+}
+.actions a.download{background:#657cff}
+.empty{color:#a8b4ca;padding:20px 0}
+footer{
+  margin-top:60px;text-align:center;padding:30px;
+  border-top:1px solid #202a40;color:#8490a8;
+}
+.hidden{display:none}
+@media(max-width:600px){
+  header{padding:18px 5%}
+  nav a{margin-left:10px;font-size:13px}
+  .hero{padding-top:55px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">📚 CLASS 10 HUB</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#maths">Maths</a>
+    <a href="#science">Science</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Learn Smarter.<br><span>Score Higher.</span></h1>
+  <p>Your Class 10 Maths & Science PPT library.<br>
+  Chapter-wise presentations, notes and learning resources.</p>
+
+  <div class="search">
+    <input id="searchInput" type="text"
+    placeholder="Search any chapter...">
+    <button onclick="searchChapters()">Search</button>
+  </div>
+</section>
+
+<main class="container">
+
+<h2 class="section-title">📖 Choose Your Subject</h2>
+
+<div class="subjects">
+  <div class="subject">
+    <div class="emoji">📐</div>
+    <h2>Mathematics</h2>
+    <p>Explore all Class 10 Maths chapters and presentations.</p>
+  </div>
+
+  <div class="subject">
+    <div class="emoji">🧪</div>
+    <h2>Science</h2>
+    <p>Explore Physics, Chemistry and Biology presentations.</p>
+  </div>
+</div>
+
+<h2 class="section-title" id="maths">📐 Mathematics Chapters</h2>
+<div class="chapters" id="mathsList"></div>
+
+<h2 class="section-title" id="science">🧪 Science Chapters</h2>
+<div class="chapters" id="scienceList"></div>
+
+</main>
+
+<footer>
+  <h3>CLASS 10 STUDY HUB</h3>
+  <p style="margin-top:10px">Made for students ❤️ | Free Learning Forever</p>
+</footer>
+
+<script>
+const maths = [
+"Real Numbers",
+"Polynomials",
+"Pair of Linear Equations in Two Variables",
+"Quadratic Equations",
+"Arithmetic Progressions",
+"Triangles",
+"Coordinate Geometry",
+"Introduction to Trigonometry",
+"Some Applications of Trigonometry",
+"Circles",
+"Areas Related to Circles",
+"Surface Areas and Volumes",
+"Statistics",
+"Probability"
+];
+
+const science = [
+"Chemical Reactions and Equations",
+"Acids, Bases and Salts",
+"Metals and Non-metals",
+"Carbon and its Compounds",
+"Life Processes",
+"Control and Coordination",
+"How do Organisms Reproduce",
+"Heredity",
+"Light - Reflection and Refraction",
+"The Human Eye and the Colourful World",
+"Electricity",
+"Magnetic Effects of Electric Current",
+"Our Environment"
+];
+
+// PPT files go into these folders in your repository.
+const files = {
+  maths: {},
+  science: {}
+};
+
+function createChapters(names, subject, target) {
+  const container = document.getElementById(target);
+
+  names.forEach((name,index) => {
+    const file = files[subject][name];
+    const card = document.createElement("div");
+    card.className = "chapter";
+    card.dataset.name = name.toLowerCase();
+    card.innerHTML = `
+      <h3>${index+1}. ${name}</h3>
+      <p>${file ? "Presentation available" : "PPT coming soon"}</p>
+      <div class="actions">
+        ${file ? `
+          <a href="${file}" target="_blank">View PPT</a>
+          <a class="download" href="${file}" download>Download</a>
+        ` : `<span style="color:#8290a9;font-size:13px">No PPT uploaded yet</span>`}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+createChapters(maths,"maths","mathsList");
+createChapters(science,"science","scienceList");
+
+function searchChapters() {
+  const query = document.getElementById("searchInput").value.toLowerCase();
+  document.querySelectorAll(".chapter").forEach(card => {
+    card.classList.toggle("hidden",
+      !card.dataset.name.includes(query));
+  });
+}
+
+document.getElementById("searchInput")
+.addEventListener("input",searchChapters);
+</script>
+
+</body>
+</html>
