@@ -3,190 +3,307 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Class 10 Hub | Learn & Practice</title>
+<title>Class 10 Study Hub</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#080c16;--card:#111a2b;--text:#f4f6ff;--muted:#98a6bd;--blue:#7892ff}
-body{
- background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;
- min-height:100vh;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
-header{
- height:75px;padding:0 7%;
- display:flex;align-items:center;justify-content:space-between;
- background:#0c1321;border-bottom:1px solid #202b40;
- position:sticky;top:0;z-index:10;
+
+body {
+    min-height: 100vh;
+    color: white;
+    background: #030611;
+    overflow-x: hidden;
 }
-.logo{font-size:21px;font-weight:800;letter-spacing:1px}
-.logo span{color:var(--blue)}
-nav{display:flex;gap:25px}
-nav a{color:#c1cbe0;text-decoration:none;font-size:14px}
-nav a:hover{color:#8299ff}
-.hero{
- text-align:center;padding:95px 20px 65px;
- background:radial-gradient(ellipse at 50% 0%,#25396b55,transparent 65%);
+
+/* GALAXY BACKGROUND */
+#galaxy {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
 }
-.tag{
- display:inline-block;border:1px solid #394a75;
- color:#a9b9ff;padding:8px 16px;
- border-radius:30px;font-size:12px;margin-bottom:25px;
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(5, 10, 30, 0.65);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
 }
-.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.12}
-.hero h1 span{
- background:linear-gradient(90deg,#7892ff,#c28bff);
- -webkit-background-clip:text;color:transparent;
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #65d9ff;
 }
-.hero p{color:var(--muted);margin-top:20px;line-height:1.8}
-.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.btn{
- display:inline-block;padding:14px 22px;border-radius:10px;
- text-decoration:none;font-weight:700;font-size:14px;
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
 }
-.primary{background:#7189ff;color:white}
-.secondary{border:1px solid #354363;color:white}
-.container{max-width:1120px;margin:auto;padding:20px}
-.heading{margin:45px 0 20px}
-.heading h2{font-size:25px}
-.heading p{color:var(--muted);margin-top:8px;font-size:14px}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:20px;
+
+nav a:hover {
+    color: #65d9ff;
 }
-.card{
- background:linear-gradient(145deg,#151f34,#0e1727);
- border:1px solid #253550;border-radius:17px;
- padding:25px;text-decoration:none;color:white;
- transition:.25s;display:block;
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 100px 20px 65px;
 }
-.card:hover{transform:translateY(-6px);border-color:#8299ff}
-.icon{
- width:55px;height:55px;border-radius:14px;
- display:grid;place-items:center;font-size:27px;
- margin-bottom:20px;
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #ffffff, #57cfff, #b68aff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
-.math{background:#253e70}
-.science{background:#174e43}
-.quiz{background:#49306a}
-.admin{background:#483b25}
-.card h3{font-size:20px;margin-bottom:10px}
-.card p{font-size:13px;color:#a7b5cd;line-height:1.7}
-.arrow{display:block;margin-top:20px;color:#92a8ff;font-size:13px}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin-top:40px;
+
+.hero p {
+    color: #c5c9df;
+    font-size: 17px;
+    margin-bottom: 30px;
 }
-.stat{
- background:#111a2b;border:1px solid #25334b;
- padding:20px;border-radius:13px;text-align:center;
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: linear-gradient(90deg, #168bff, #8c55ff);
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 0 25px rgba(75,120,255,0.3);
 }
-.stat strong{font-size:24px;color:#91a6ff}
-.stat p{font-size:12px;color:var(--muted);margin-top:7px}
-footer{
- text-align:center;padding:35px 20px;margin-top:65px;
- border-top:1px solid #202b40;color:#8190aa;font-size:13px;
+
+/* SECTIONS */
+.section {
+    padding: 35px 8%;
 }
-@media(max-width:650px){
- header{padding:0 17px}
- nav{gap:12px}
- nav a{font-size:12px}
- .logo{font-size:16px}
- .hero{padding-top:65px}
- .stats{grid-template-columns:1fr}
+
+.section h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: rgba(15, 25, 55, 0.68);
+    border: 1px solid rgba(130,180,255,0.2);
+    padding: 30px 22px;
+    border-radius: 18px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #60caff;
+    box-shadow: 0 0 25px rgba(50,150,255,0.2);
+}
+
+.card .emoji {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #b8c3df;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.card a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    background: #236eea;
+    padding: 11px 22px;
+    border-radius: 25px;
+}
+
+.card a:hover {
+    background: #784bff;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 50px;
+    color: #9ba9c9;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+@media(max-width:600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav a {
+        margin: 0 7px;
+    }
 }
 </style>
 </head>
+
 <body>
 
-<header>
- <div class="logo">CLASS <span>10 HUB.</span></div>
- <nav>
-  <a href="index.html">Home</a>
-  <a href="maths.html">Maths</a>
-  <a href="science.html">Science</a>
-  <a href="quiz.html">Quiz</a>
- </nav>
-</header>
+<canvas id="galaxy"></canvas>
 
-<section class="hero">
- <div class="tag">✦ YOUR COMPLETE CLASS 10 LEARNING PORTAL</div>
- <h1>Learn Better.<br><span>Achieve More.</span></h1>
- <p>
-  Your one-stop destination for Class 10 Maths and Science.<br>
-  Explore PPTs, practise quizzes and prepare for your exams.
- </p>
- <div class="hero-buttons">
-  <a class="btn primary" href="maths.html">Explore PPTs →</a>
-  <a class="btn secondary" href="quiz.html">Play Quizzes →</a>
- </div>
+<nav>
+    <div class="logo">🚀 CLASS 10 HUB</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#subjects">Subjects</a>
+        <a href="quiz.html">Quizzes</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <h1>WELCOME TO CLASS 10</h1>
+    <p>Your ultimate destination for Maths, Science, PPTs and quizzes.</p>
+    <a href="#subjects" class="btn">Explore Study Material →</a>
 </section>
 
-<main class="container">
+<section class="section" id="subjects">
+    <h2>📚 Explore Your Subjects</h2>
 
- <div class="heading">
-  <h2>Explore Your Learning</h2>
-  <p>Choose what you want to study today.</p>
- </div>
+    <div class="cards">
 
- <div class="grid">
+        <div class="card">
+            <div class="emoji">📐</div>
+            <h3>Mathematics</h3>
+            <p>All Class 10 Maths chapters, PPT presentations and study material.</p>
+            <a href="maths.html">Explore Maths →</a>
+        </div>
 
-  <a class="card" href="maths.html">
-   <div class="icon math">📐</div>
-   <h3>Mathematics PPT</h3>
-   <p>Chapter-wise Class 10 Maths presentations. Learn formulas, concepts and solved examples.</p>
-   <span class="arrow">Explore Mathematics →</span>
-  </a>
+        <div class="card">
+            <div class="emoji">🔬</div>
+            <h3>Science</h3>
+            <p>Physics, Chemistry and Biology chapters with PPT presentations.</p>
+            <a href="science.html">Explore Science →</a>
+        </div>
 
-  <a class="card" href="science.html">
-   <div class="icon science">🧪</div>
-   <h3>Science PPT</h3>
-   <p>Study Physics, Chemistry and Biology with chapter-wise presentations.</p>
-   <span class="arrow">Explore Science →</span>
-  </a>
+        <div class="card">
+            <div class="emoji">📝</div>
+            <h3>Play Quizzes</h3>
+            <p>Test your knowledge with Class 10 Maths and Science quizzes.</p>
+            <a href="quiz.html">Start Quiz →</a>
+        </div>
 
-  <a class="card" href="quiz.html">
-   <div class="icon quiz">🧠</div>
-   <h3>Play Quizzes</h3>
-   <p>Test your knowledge with MCQs, chapter tests and challenging questions.</p>
-   <span class="arrow">Start Playing →</span>
-  </a>
+        <div class="card">
+            <div class="emoji">📂</div>
+            <h3>Study Material</h3>
+            <p>Access your Class 10 presentations and learning resources.</p>
+            <a href="maths.html">View PPTs →</a>
+        </div>
 
-  <a class="card" href="admin.html">
-   <div class="icon admin">🔐</div>
-   <h3>Admin Dashboard</h3>
-   <p>Manage your study resources and upload new presentations.</p>
-   <span class="arrow">Admin Access →</span>
-  </a>
-
- </div>
-
- <div class="heading">
-  <h2>Your Study Hub</h2>
-  <p>Everything you need in one place.</p>
- </div>
-
- <div class="stats">
-  <div class="stat">
-   <strong>14</strong>
-   <p>Maths Chapters</p>
-  </div>
-  <div class="stat">
-   <strong>13</strong>
-   <p>Science Chapters</p>
-  </div>
-  <div class="stat">
-   <strong>24/7</strong>
-   <p>Free Learning</p>
-  </div>
- </div>
-
-</main>
+    </div>
+</section>
 
 <footer>
- <h3>CLASS 10 HUB.</h3>
- <p style="margin-top:10px">Learn • Practise • Succeed</p>
- <p style="margin-top:12px">Made with ❤️ for Class 10 Students</p>
+    <p>© 2026 Class 10 Study Hub | Learn • Practice • Improve 🚀</p>
 </footer>
+
+<script>
+const canvas = document.getElementById("galaxy");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+let mouseX = 0;
+let mouseY = 0;
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    stars = [];
+
+    for (let i = 0; i < 250; i++) {
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 2,
+            speed: Math.random() * 0.5 + 0.1,
+            alpha: Math.random()
+        });
+    }
+}
+
+window.addEventListener("resize", resize);
+
+window.addEventListener("mousemove", function(e) {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 20;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 20;
+});
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const gradient = ctx.createRadialGradient(
+        canvas.width * 0.5, canvas.height * 0.4, 0,
+        canvas.width * 0.5, canvas.height * 0.4, canvas.width * 0.8
+    );
+
+    gradient.addColorStop(0, "#17275a");
+    gradient.addColorStop(0.5, "#080d28");
+    gradient.addColorStop(1, "#02040d");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    stars.forEach(star => {
+        star.y += star.speed;
+
+        if (star.y > canvas.height) {
+            star.y = 0;
+            star.x = Math.random() * canvas.width;
+        }
+
+        ctx.beginPath();
+        ctx.arc(
+            star.x + mouseX * 0.3,
+            star.y + mouseY * 0.3,
+            star.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = `rgba(190,220,255,${star.alpha})`;
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+
+resize();
+animate();
+</script>
 
 </body>
 </html>
