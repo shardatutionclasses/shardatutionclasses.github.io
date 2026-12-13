@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Maths | Study Hub</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #030611;
+    color: white;
+    min-height: 100vh;
+}
+
+#galaxy {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+nav {
+    padding: 22px 8%;
+    background: rgba(5,10,30,0.8);
+    border-bottom: 1px solid #26365c;
+}
+
+nav a {
+    color: #70d5ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 15px 35px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #65d9ff;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #c4cde5;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.chapter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: rgba(17,29,61,0.82);
+    border: 1px solid rgba(100,180,255,0.2);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+}
+
+.chapter h3 {
+    font-size: 17px;
+}
+
+.chapter p {
+    color: #aebbd7;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.download {
+    background: linear-gradient(90deg,#168bff,#8055ff);
+    color: white;
+    padding: 11px 17px;
+    text-decoration: none;
+    border-radius: 25px;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.download:hover {
+    opacity: 0.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #8e9cba;
+}
+
+@media(max-width:600px) {
+    .chapter {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="galaxy"></canvas>
+
+<nav>
+    <a href="index.html">← Back to Home</a>
+</nav>
+
+<section class="hero">
+    <h1>📐 Class 10 Mathematics</h1>
+    <p>NCERT Chapters | PPT Presentations | Study Material</p>
+</section>
+
+<div class="container" id="chapters"></div>
+
+<footer>© 2026 Class 10 Study Hub</footer>
+
+<script>
+const chapters = [
+"Real Numbers",
+"Polynomials",
+"Pair of Linear Equations in Two Variables",
+"Quadratic Equations",
+"Arithmetic Progressions",
+"Triangles",
+"Coordinate Geometry",
+"Introduction to Trigonometry",
+"Some Applications of Trigonometry",
+"Circles",
+"Areas Related to Circles",
+"Surface Areas and Volumes",
+"Statistics",
+"Probability"
+];
+
+const container = document.getElementById("chapters");
+
+chapters.forEach((chapter, index) => {
+    const number = String(index + 1).padStart(2, "0");
+
+    container.innerHTML += `
+        <div class="chapter">
+            <div>
+                <h3>Chapter ${number}: ${chapter}</h3>
+                <p>Class 10 Mathematics • NCERT</p>
+            </div>
+            <a class="download"
+               href="files/maths/chapter-${number}.pptx"
+               download>
+               📥 Download PPT
+            </a>
+        </div>
+    `;
+});
+
+/* Moving stars */
+const canvas = document.getElementById("galaxy");
+const ctx = canvas.getContext("2d");
+let stars = [];
+
+function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    stars = Array.from({length:180}, () => ({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        size: Math.random()*2,
+        speed: Math.random()*0.5+0.1
+    }));
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    const gradient = ctx.createRadialGradient(
+        canvas.width/2,canvas.height/2,0,
+        canvas.width/2,canvas.height/2,canvas.width
+    );
+    gradient.addColorStop(0,"#17275a");
+    gradient.addColorStop(1,"#02040d");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    stars.forEach(star => {
+        star.y += star.speed;
+        if(star.y > canvas.height) {
+            star.y = 0;
+            star.x = Math.random()*canvas.width;
+        }
+
+        ctx.beginPath();
+        ctx.arc(star.x,star.y,star.size,0,Math.PI*2);
+        ctx.fillStyle = "white";
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize",resize);
+resize();
+animate();
+</script>
+
+</body>
+</html>
