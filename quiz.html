@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Quiz | Study Hub</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #030611;
+    color: white;
+}
+
+#galaxy {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+nav {
+    padding: 20px 8%;
+    background: rgba(5,10,30,.8);
+    border-bottom: 1px solid #26365c;
+}
+
+nav a {
+    color: #65d9ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px 25px;
+}
+
+.hero h1 {
+    color: #65d9ff;
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #c4cde5;
+}
+
+.container {
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.subjects {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.subjects button {
+    flex: 1;
+    padding: 15px;
+    border: 1px solid #398cff;
+    border-radius: 12px;
+    background: #14264d;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.subjects button.active {
+    background: linear-gradient(90deg,#168bff,#8055ff);
+}
+
+.question {
+    background: rgba(17,29,61,.9);
+    border: 1px solid #304a7b;
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 16px;
+}
+
+.question h3 {
+    margin-bottom: 16px;
+    font-size: 17px;
+}
+
+.option {
+    display: block;
+    padding: 12px;
+    margin-top: 9px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid #35466b;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: rgba(50,130,255,.2);
+}
+
+.option input {
+    margin-right: 9px;
+}
+
+.action {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg,#168bff,#8055ff);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#result {
+    display: none;
+    text-align: center;
+    padding: 25px;
+    background: rgba(17,29,61,.95);
+    border: 1px solid #398cff;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+#result h2 {
+    color: #65d9ff;
+    margin-bottom: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #9ba9c9;
+}
+
+@media(max-width:500px) {
+    .subjects {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="galaxy"></canvas>
+
+<nav>
+<a href="index.html">← Back to Home</a>
+</nav>
+
+<section class="hero">
+<h1>📝 Class 10 Quiz</h1>
+<p>Test your knowledge and improve your score!</p>
+</section>
+
+<div class="container">
+
+<div class="subjects">
+<button id="mathBtn" class="active" onclick="loadQuiz('math')">
+📐 Maths Quiz
+</button>
+
+<button id="scienceBtn" onclick="loadQuiz('science')">
+🔬 Science Quiz
+</button>
+</div>
+
+<div id="quiz"></div>
+
+<button class="action" id="submitBtn" onclick="checkAnswers()">
+Submit Answers
+</button>
+
+<div id="result">
+<h2>Your Result 🎉</h2>
+<h1 id="score"></h1>
+<p id="message"></p>
+<button class="action" onclick="loadQuiz(currentSubject)">
+Try Again ↻
+</button>
+</div>
+
+</div>
+
+<footer>© 2026 Class 10 Study Hub</footer>
+
+<script>
+const quizData = {
+math: [
+{
+q: "What are the zeroes of x² - 5x + 6?",
+o: ["1 and 6", "2 and 3", "3 and 4", "1 and 5"],
+a: 1
+},
+{
+q: "What is the discriminant of x² - 4x + 4 = 0?",
+o: ["0", "4", "8", "16"],
+a: 0
+},
+{
+q: "Find the 10th term of AP: 2, 5, 8, 11, ...",
+o: ["26", "27", "29", "30"],
+a: 2
+},
+{
+q: "What is the value of sin 30°?",
+o: ["1", "0", "1/2", "√3/2"],
+a: 2
+},
+{
+q: "What is the probability of getting a head when tossing a fair coin?",
+o: ["1/4", "1/2", "1", "0"],
+a: 1
+}
+],
+
+science: [
+{
+q: "What is the pH value of an acidic solution?",
+o: ["Greater than 7", "Equal to 7", "Less than 7", "Equal to 14"],
+a: 2
+},
+{
+q: "Which pigment helps plants in photosynthesis?",
+o: ["Haemoglobin", "Chlorophyll", "Melanin", "Insulin"],
+a: 1
+},
+{
+q: "What is Ohm's Law?",
+o: ["V = IR", "P = VI", "F = ma", "E = mc²"],
+a: 0
+},
+{
+q: "Which mirror is commonly used as a rear-view mirror in vehicles?",
+o: ["Concave mirror", "Plane mirror", "Convex mirror", "None"],
+a: 2
+},
+{
+q: "How is sodium metal commonly stored?",
+o: ["In water", "In kerosene", "In alcohol", "In air"],
+a: 1
+}
+]
+};
+
+let currentSubject = "math";
+
+function loadQuiz(subject) {
+    currentSubject = subject;
+
+    document.getElementById("mathBtn").classList.toggle("active", subject === "math");
+    document.getElementById("scienceBtn").classList.toggle("active", subject === "science");
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("submitBtn").style.display = "block";
+
+    const quiz = document.getElementById("quiz");
+    quiz.innerHTML = "";
+
+    quizData[subject].forEach((item, index) => {
+        let html = `
+        <div class="question">
+        <h3>Q${index + 1}. ${item.q}</h3>
+        `;
+
+        item.o.forEach((option, i) => {
+            html += `
+            <label class="option">
+            <input type="radio" name="q${index}" value="${i}">
+            ${option}
+            </label>
+            `;
+        });
+
+        html += "</div>";
+        quiz.innerHTML += html;
+    });
+}
+
+function checkAnswers() {
+    let score = 0;
+    const questions = quizData[currentSubject];
+
+    questions.forEach((item, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        if (selected && Number(selected.value) === item.a) {
+            score++;
+        }
+    });
+
+    document.getElementById("score").textContent =
+        score + " / " + questions.length;
+
+    document.getElementById("message").textContent =
+        score === 5 ? "Excellent! Perfect score! 🏆" :
+        score >= 3 ? "Good job! Keep practicing! 🌟" :
+        "Keep learning. You can do better! 💪";
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("submitBtn").style.display = "none";
+
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+}
+
+loadQuiz("math");
+
+/* GALAXY BACKGROUND */
+const canvas = document.getElementById("galaxy");
+const ctx = canvas.getContext("2d");
+let stars = [];
+
+function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+
+    stars = Array.from({length:180}, () => ({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        size: Math.random()*2,
+        speed: Math.random()*0.5+0.1
+    }));
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    const gradient = ctx.createRadialGradient(
+        canvas.width/2,canvas.height/2,0,
+        canvas.width/2,canvas.height/2,canvas.width
+    );
+
+    gradient.addColorStop(0,"#17275a");
+    gradient.addColorStop(1,"#02040d");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    stars.forEach(star => {
+        star.y += star.speed;
+
+        if(star.y > canvas.height) {
+            star.y = 0;
+            star.x = Math.random()*canvas.width;
+        }
+
+        ctx.beginPath();
+        ctx.arc(star.x,star.y,star.size,0,Math.PI*2);
+        ctx.fillStyle = "white";
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize",resize);
+resize();
+animate();
+</script>
+
+</body>
+</html>
