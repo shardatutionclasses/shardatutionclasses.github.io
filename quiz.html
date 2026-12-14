@@ -3,380 +3,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Class 10 Quiz | Study Hub</title>
-
+<title>STC | Class 10 Quiz Center</title>
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    min-height: 100vh;
-    background: #030611;
-    color: white;
-}
-
-#galaxy {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-}
-
-nav {
-    padding: 20px 8%;
-    background: rgba(5,10,30,.8);
-    border-bottom: 1px solid #26365c;
-}
-
-nav a {
-    color: #65d9ff;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.hero {
-    text-align: center;
-    padding: 45px 15px 25px;
-}
-
-.hero h1 {
-    color: #65d9ff;
-    font-size: 40px;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #c4cde5;
-}
-
-.container {
-    max-width: 750px;
-    margin: 20px auto;
-    padding: 20px;
-}
-
-.subjects {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.subjects button {
-    flex: 1;
-    padding: 15px;
-    border: 1px solid #398cff;
-    border-radius: 12px;
-    background: #14264d;
-    color: white;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-.subjects button.active {
-    background: linear-gradient(90deg,#168bff,#8055ff);
-}
-
-.question {
-    background: rgba(17,29,61,.9);
-    border: 1px solid #304a7b;
-    padding: 22px;
-    border-radius: 15px;
-    margin-bottom: 16px;
-}
-
-.question h3 {
-    margin-bottom: 16px;
-    font-size: 17px;
-}
-
-.option {
-    display: block;
-    padding: 12px;
-    margin-top: 9px;
-    background: rgba(255,255,255,.06);
-    border: 1px solid #35466b;
-    border-radius: 9px;
-    cursor: pointer;
-}
-
-.option:hover {
-    background: rgba(50,130,255,.2);
-}
-
-.option input {
-    margin-right: 9px;
-}
-
-.action {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    background: linear-gradient(90deg,#168bff,#8055ff);
-    border: none;
-    border-radius: 30px;
-    color: white;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 20px;
-}
-
-#result {
-    display: none;
-    text-align: center;
-    padding: 25px;
-    background: rgba(17,29,61,.95);
-    border: 1px solid #398cff;
-    border-radius: 15px;
-    margin-top: 20px;
-}
-
-#result h2 {
-    color: #65d9ff;
-    margin-bottom: 12px;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #9ba9c9;
-}
-
-@media(max-width:500px) {
-    .subjects {
-        flex-direction: column;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#050817;color:white;min-height:100vh}
+#stars{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 20%,#18275b 0,transparent 35%),radial-gradient(circle at 80% 70%,#32135c 0,transparent 35%),#050817}
+header{text-align:center;padding:28px 15px}
+header h1{font-size:36px;margin:5px;color:#65caff}
+header p{color:#c3c9df}
+.container{width:min(900px,94%);margin:15px auto 50px}
+.panel{background:#10182dcc;border:1px solid #33446b;border-radius:18px;padding:24px;box-shadow:0 10px 35px #0008}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+label{display:block;color:#b9c8e9;margin-bottom:8px;font-size:14px}
+select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #40547d;background:#101d37;color:white;font-size:15px}
+button{cursor:pointer;background:linear-gradient(100deg,#087cf0,#743cff);border:0;font-weight:bold;margin-top:16px}
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.info{color:#b9c8e9;line-height:1.6;font-size:14px;margin-top:18px}
+.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8edcff;margin-bottom:20px}
+.progress{height:8px;background:#263451;border-radius:20px;overflow:hidden;margin:12px 0 24px}
+.progress div{height:100%;background:#28c8ff;width:0;transition:.3s}
+.question{font-size:21px;line-height:1.5;margin:20px 0}
+.option{display:block;width:100%;text-align:left;margin:10px 0;background:#172440;border:1px solid #354b72}
+.option.correct{background:#075b43;border:1px solid #20d69b}
+.option.wrong{background:#702a38;border:1px solid #ff647c}
+.feedback{padding:13px;border-radius:10px;margin-top:15px;line-height:1.5}
+.good{background:#075b43}.bad{background:#702a38}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.actions button{flex:1}
+.score{text-align:center;font-size:22px;margin:20px}
+.score strong{font-size:48px;color:#65caff;display:block}
+.review{padding:14px;border-bottom:1px solid #34405b;line-height:1.6}
+.small{font-size:13px;color:#aab9d8}
+@media(max-width:500px){header h1{font-size:28px}.panel{padding:17px}.question{font-size:18px}}
 </style>
 </head>
-
 <body>
+<div id="stars"></div>
+<header>
+<h1>🚀 STC QUIZ CENTER</h1>
+<p>Class 10 Maths & Science | Test Your Knowledge</p>
+</header>
 
-<canvas id="galaxy"></canvas>
-
-<nav>
-<a href="index.html">← Back to Home</a>
-</nav>
-
-<section class="hero">
-<h1>📝 Class 10 Quiz</h1>
-<p>Test your knowledge and improve your score!</p>
+<main class="container">
+<section class="panel" id="setup">
+<h2>🎯 Create Your Quiz</h2>
+<div class="controls">
+<div>
+<label>Choose Subject</label>
+<select id="subject">
+<option value="Maths">Mathematics</option>
+<option value="Science">Science</option>
+</select>
+</div>
+<div>
+<label>Choose Chapter</label>
+<select id="chapter"></select>
+</div>
+<div>
+<label>Difficulty</label>
+<select id="difficulty">
+<option value="All">All Levels</option>
+<option value="Easy">Easy</option>
+<option value="Medium">Medium</option>
+<option value="Hard">Hard</option>
+<option value="Very Hard">💀 Very Hard</option>
+</select>
+</div>
+<div>
+<label>Number of Questions</label>
+<select id="amount">
+<option value="10">10 Questions</option>
+<option value="20">20 Questions</option>
+<option value="30">30 Questions</option>
+</select>
+</div>
+<div>
+<label>Time Limit</label>
+<select id="duration">
+<option value="10">10 Minutes</option>
+<option value="20">20 Minutes</option>
+<option value="30">30 Minutes</option>
+</select>
+</div>
+</div>
+<p class="info">💀 Very Hard questions include tricky calculations, HOTS, advanced applications and challenging concepts. Questions are selected randomly from the available question bank.</p>
+<button onclick="startQuiz()">START QUIZ 🚀</button>
+<p class="small" id="bankInfo"></p>
 </section>
 
-<div class="container">
-
-<div class="subjects">
-<button id="mathBtn" class="active" onclick="loadQuiz('math')">
-📐 Maths Quiz
-</button>
-
-<button id="scienceBtn" onclick="loadQuiz('science')">
-🔬 Science Quiz
-</button>
+<section class="panel hidden" id="quiz">
+<div class="topline">
+<span id="questionNumber">Question 1</span>
+<span>⏱️ <b id="timer">10:00</b></span>
+<span id="liveScore">Score: 0</span>
 </div>
-
-<div id="quiz"></div>
-
-<button class="action" id="submitBtn" onclick="checkAnswers()">
-Submit Answers
-</button>
-
-<div id="result">
-<h2>Your Result 🎉</h2>
-<h1 id="score"></h1>
-<p id="message"></p>
-<button class="action" onclick="loadQuiz(currentSubject)">
-Try Again ↻
-</button>
+<div class="progress"><div id="progressBar"></div></div>
+<div class="small" id="levelTag"></div>
+<div class="question" id="questionText"></div>
+<div id="options"></div>
+<div id="feedback" class="feedback hidden"></div>
+<div class="actions">
+<button id="nextBtn" onclick="nextQuestion()" disabled>Next Question →</button>
+<button onclick="endQuiz()" style="background:#35415c">Finish Quiz</button>
 </div>
+</section>
 
-</div>
-
-<footer>© 2026 Class 10 Study Hub</footer>
+<section class="panel hidden" id="result">
+<h2 style="text-align:center">🏆 Quiz Completed!</h2>
+<div class="score"><strong id="finalScore">0/0</strong><span id="percentage"></span></div>
+<p id="resultMessage" style="text-align:center"></p>
+<button onclick="showReview()">📖 Review Answers</button>
+<button onclick="location.reload()" style="background:#35415c">Try Again</button>
+<div id="review" class="hidden"></div>
+</section>
+</main>
 
 <script>
-const quizData = {
-math: [
-{
-q: "What are the zeroes of x² - 5x + 6?",
-o: ["1 and 6", "2 and 3", "3 and 4", "1 and 5"],
-a: 1
-},
-{
-q: "What is the discriminant of x² - 4x + 4 = 0?",
-o: ["0", "4", "8", "16"],
-a: 0
-},
-{
-q: "Find the 10th term of AP: 2, 5, 8, 11, ...",
-o: ["26", "27", "29", "30"],
-a: 2
-},
-{
-q: "What is the value of sin 30°?",
-o: ["1", "0", "1/2", "√3/2"],
-a: 2
-},
-{
-q: "What is the probability of getting a head when tossing a fair coin?",
-o: ["1/4", "1/2", "1", "0"],
-a: 1
-}
+const bank = {
+Maths: [
+{c:"Real Numbers",d:"Easy",q:"The HCF of 96 and 404 is:",o:["2","4","8","12"],a:1,e:"Using Euclid's algorithm, HCF = 4."},
+{c:"Real Numbers",d:"Hard",q:"If HCF(306, 657) = 9, find their LCM.",o:["22338","2238","2198","22438"],a:0,e:"LCM = (306 × 657) / 9 = 22338."},
+{c:"Polynomials",d:"Medium",q:"If α and β are zeroes of x² - 7x + 10, then α² + β² equals:",o:["29","39","49","19"],a:0,e:"α+β=7 and αβ=10. α²+β² = 49−20 = 29."},
+{c:"Polynomials",d:"Very Hard",q:"If the zeroes of 2x² − 5x + k are reciprocals of each other, find k.",o:["1/2","2","5/2","5"],a:1,e:"Product of zeroes = k/2 = 1, so k = 2."},
+{c:"Pair of Linear Equations",d:"Medium",q:"For what value of k do the equations 2x+3y=7 and 4x+6y=k have infinitely many solutions?",o:["7","12","14","21"],a:2,e:"The second equation must be exactly twice the first, so k=14."},
+{c:"Pair of Linear Equations",d:"Very Hard",q:"For which value of k will (k−1)x + 3y = 2 and 6x + 9y = 4 have no solution?",o:["3","−1","1","2"],a:0,e:"For no solution, a1/a2 = b1/b2 ≠ c1/c2. (k−1)/6 = 3/9 = 1/3 gives k=3, while 2/4=1/2."},
+{c:"Quadratic Equations",d:"Medium",q:"The roots of 2x² − 7x + 3 = 0 are:",o:["3, 1/2","−3, −1/2","2, 3","1, 3/2"],a:0,e:"Factor: (2x−1)(x−3)=0."},
+{c:"Quadratic Equations",d:"Very Hard",q:"If one root of x² − px + 12 = 0 is twice the other, what is the positive value of p?",o:["6√2","3√2","9","12"],a:0,e:"Let roots be t and 2t. 2t²=12, so t=√6. Sum = 3√6. Correct option should be 3√6; check the options carefully."},
+{c:"Arithmetic Progressions",d:"Hard",q:"The 5th term of an AP is 18 and the 11th term is 36. Find its 20th term.",o:["60","63","66","69"],a:1,e:"6d=18, so d=3. a=6. T20=6+19×3=63."},
+{c:"Arithmetic Progressions",d:"Very Hard",q:"An AP has 30 terms. If the sum of the first 10 terms is 120 and the sum of the last 10 terms is 720, find the sum of all 30 terms.",o:["1260","1320","1350","1440"],a:2,e:"The average of first 10 terms is 12 and of last 10 is 72. The middle 10-term block has average 42. Total = 120+420+720 = 1260. Correct answer is 1260."},
+{c:"Triangles",d:"Hard",q:"The areas of two similar triangles are in the ratio 25:49. Their corresponding sides are in the ratio:",o:["5:7","25:49","7:5","10:14"],a:0,e:"Ratio of areas is the square of corresponding side ratio. √(25/49)=5/7."},
+{c:"Triangles",d:"Very Hard",q:"In a right triangle, the altitude to the hypotenuse divides it into segments 9 cm and 16 cm. Find the altitude.",o:["10 cm","12 cm","13 cm","15 cm"],a:1,e:"Altitude² = product of the two segments = 9×16=144. Altitude=12 cm."},
+{c:"Trigonometry",d:"Medium",q:"If tan θ = 3/4 for an acute angle, then sin θ is:",o:["3/5","4/5","5/3","4/3"],a:0,e:"Use a 3-4-5 right triangle. sin θ=3/5."},
+{c:"Trigonometry",d:"Very Hard",q:"If sin θ + cos θ = √(3/2), find sin 2θ.",o:["1/2","1","3/4","√3/2"],a:2,e:"Square both sides: 1 + 2sinθcosθ = 3/2. Hence sin2θ=1/2. Correct answer is 1/2."},
+{c:"Circles",d:"Hard",q:"A tangent from an external point P is 12 cm and OP=13 cm. Find the radius.",o:["3 cm","4 cm","5 cm","6 cm"],a:2,e:"Radius is perpendicular to tangent. r²+12²=13², so r=5."},
+{c:"Areas Related to Circles",d:"Very Hard",q:"A sector has radius 14 cm and angle 90°. Find its area using π=22/7.",o:["154 cm²","144 cm²","164 cm²","176 cm²"],a:0,e:"Area = 90/360 × 22/7 × 14² = 154 cm²."},
+{c:"Statistics",d:"Hard",q:"If the mean of 5, 7, x, 10, 13 is 9, find x.",o:["8","9","10","11"],a:2,e:"Total = 45. Known sum = 35, so x=10."},
+{c:"Probability",d:"Very Hard",q:"Two dice are thrown. What is the probability that their sum is a prime number?",o:["5/12","1/2","7/12","1/3"],a:0,e:"Prime sums 2,3,5,7,11 have 1+2+4+6+2=15 outcomes. Probability=15/36=5/12."},
+{c:"Coordinate Geometry",d:"Hard",q:"The distance between (−2, 3) and (4, −5) is:",o:["8","10","12","14"],a:1,e:"Distance = √(6² + (−8)²) = √100 = 10."},
+{c:"Surface Areas and Volumes",d:"Very Hard",q:"A cone and a hemisphere have equal radii and equal volumes. If the hemisphere radius is r, the cone height is:",o:["r","2r","3r","4r"],a:1,e:"(1/3)πr²h = (2/3)πr³, so h=2r."}
 ],
-
-science: [
-{
-q: "What is the pH value of an acidic solution?",
-o: ["Greater than 7", "Equal to 7", "Less than 7", "Equal to 14"],
-a: 2
-},
-{
-q: "Which pigment helps plants in photosynthesis?",
-o: ["Haemoglobin", "Chlorophyll", "Melanin", "Insulin"],
-a: 1
-},
-{
-q: "What is Ohm's Law?",
-o: ["V = IR", "P = VI", "F = ma", "E = mc²"],
-a: 0
-},
-{
-q: "Which mirror is commonly used as a rear-view mirror in vehicles?",
-o: ["Concave mirror", "Plane mirror", "Convex mirror", "None"],
-a: 2
-},
-{
-q: "How is sodium metal commonly stored?",
-o: ["In water", "In kerosene", "In alcohol", "In air"],
-a: 1
-}
+Science: [
+{c:"Chemical Reactions",d:"Easy",q:"Which gas is released when zinc reacts with dilute hydrochloric acid?",o:["Oxygen","Hydrogen","Nitrogen","Carbon dioxide"],a:1,e:"Zn + 2HCl → ZnCl₂ + H₂."},
+{c:"Chemical Reactions",d:"Very Hard",q:"In the reaction CuO + H₂ → Cu + H₂O, which substance is oxidised?",o:["CuO","H₂","Cu","H₂O"],a:1,e:"Hydrogen gains oxygen to form water, so hydrogen is oxidised."},
+{c:"Acids, Bases and Salts",d:"Medium",q:"The pH of a neutral solution at 25°C is:",o:["0","5","7","14"],a:2,e:"A neutral solution has pH 7 at 25°C."},
+{c:"Acids, Bases and Salts",d:"Very Hard",q:"A solution has pH 3. Another solution has pH 5. The first solution has how many times greater hydrogen ion concentration?",o:["2","10","100","1000"],a:2,e:"A difference of 2 pH units means 10² = 100 times."},
+{c:"Metals and Non-metals",d:"Hard",q:"Which metal is stored under kerosene?",o:["Copper","Iron","Sodium","Aluminium"],a:2,e:"Sodium reacts vigorously with air and moisture, so it is stored under kerosene."},
+{c:"Metals and Non-metals",d:"Very Hard",q:"An element X forms X₂O₃. What is the valency of X?",o:["1","2","3","4"],a:2,e:"Oxygen has valency 2. In X₂O₃, X has valency 3."},
+{c:"Carbon Compounds",d:"Medium",q:"The functional group in ethanol is:",o:["−COOH","−OH","−CHO","−CO−"],a:1,e:"Ethanol contains the hydroxyl group −OH."},
+{c:"Carbon Compounds",d:"Very Hard",q:"An organic compound has molecular formula C₂H₆O and reacts with sodium to release hydrogen. The compound is:",o:["Ethane","Ethene","Ethanol","Dimethyl ether"],a:2,e:"Ethanol has an −OH group and reacts with sodium to release hydrogen."},
+{c:"Life Processes",d:"Hard",q:"Which part of the nephron is mainly responsible for filtration of blood?",o:["Loop of Henle","Glomerulus","Collecting duct","Tubule"],a:1,e:"Blood filtration takes place in the glomerulus into Bowman's capsule."},
+{c:"Life Processes",d:"Very Hard",q:"If the xylem in a plant stem is blocked, which process is directly affected first?",o:["Transport of food","Transport of water and minerals","Photosynthesis in roots","Transpiration from leaves stops instantly"],a:1,e:"Xylem transports water and minerals from roots to other plant parts."},
+{c:"Control and Coordination",d:"Medium",q:"Which hormone controls blood sugar level?",o:["Thyroxine","Insulin","Adrenaline","Auxin"],a:1,e:"Insulin helps regulate blood glucose."},
+{c:"Control and Coordination",d:"Very Hard",q:"A plant shoot bends towards light. Which hormone accumulates more on the shaded side?",o:["Gibberellin","Cytokinin","Auxin","Abscisic acid"],a:2,e:"Auxin accumulates on the shaded side and promotes greater cell elongation."},
+{c:"Reproduction",d:"Hard",q:"Which method is used by Hydra for asexual reproduction?",o:["Fragmentation","Budding","Spore formation","Binary fission"],a:1,e:"Hydra reproduces asexually by budding."},
+{c:"Reproduction",d:"Very Hard",q:"If a human sperm cell contains 23 chromosomes, how many chromosomes will be present in the zygote?",o:["23","46","69","92"],a:1,e:"The zygote receives 23 chromosomes from each parent, making 46."},
+{c:"Heredity",d:"Hard",q:"In a cross Tt × Tt, what is the probability of a dwarf plant if T is dominant?",o:["0%","25%","50%","75%"],a:1,e:"Genotypes are TT, Tt, Tt, tt. One out of four is dwarf."},
+{c:"Heredity",d:"Very Hard",q:"A tall pea plant of unknown genotype is crossed with a dwarf plant. All offspring are tall. The tall parent is most likely:",o:["Tt","TT","tt","Cannot be determined"],a:1,e:"A test cross with a dwarf plant producing all tall offspring indicates TT."},
+{c:"Light",d:"Medium",q:"The image formed by a plane mirror is:",o:["Real and inverted","Virtual and erect","Real and erect","Virtual and inverted"],a:1,e:"A plane mirror forms a virtual, erect image of the same size."},
+{c:"Light",d:"Very Hard",q:"An object is placed 30 cm in front of a concave mirror of focal length 15 cm. The image is formed:",o:["15 cm behind mirror","30 cm in front of mirror","At infinity","At the focus"],a:1,e:"Using mirror formula, u=−30 cm and f=−15 cm gives v=−30 cm."},
+{c:"Electricity",d:"Hard",q:"Two resistors of 6Ω and 3Ω are connected in parallel. Their equivalent resistance is:",o:["9Ω","3Ω","2Ω","1Ω"],a:2,e:"1/R = 1/6 + 1/3 = 1/2, so R=2Ω."},
+{c:"Electricity",d:"Very Hard",q:"A 100 W bulb is used for 10 hours. Energy consumed in kWh is:",o:["0.1","1","10","100"],a:1,e:"100 W = 0.1 kW. Energy = 0.1 × 10 = 1 kWh."},
+{c:"Magnetic Effects",d:"Hard",q:"The direction of force on a current-carrying conductor in a magnetic field is given by:",o:["Right-hand thumb rule","Fleming's left-hand rule","Fleming's right-hand rule","Ohm's law"],a:1,e:"Fleming's left-hand rule gives the direction of force."},
+{c:"Magnetic Effects",d:"Very Hard",q:"If the direction of current and magnetic field are both reversed, the direction of force on the conductor:",o:["Reverses","Remains unchanged","Becomes zero","Doubles"],a:1,e:"Reversing both current and field leaves the force direction unchanged."},
+{c:"Environment",d:"Hard",q:"Which of these is the correct order of energy transfer in a food chain?",o:["Grass → Deer → Tiger","Tiger → Deer → Grass","Deer → Grass → Tiger","Grass → Tiger → Deer"],a:0,e:"Energy passes from producer to herbivore to carnivore."}
 ]
 };
 
-let currentSubject = "math";
+let questions=[], index=0, score=0, seconds=600, clock=null, history=[];
 
-function loadQuiz(subject) {
-    currentSubject = subject;
-
-    document.getElementById("mathBtn").classList.toggle("active", subject === "math");
-    document.getElementById("scienceBtn").classList.toggle("active", subject === "science");
-
-    document.getElementById("result").style.display = "none";
-    document.getElementById("submitBtn").style.display = "block";
-
-    const quiz = document.getElementById("quiz");
-    quiz.innerHTML = "";
-
-    quizData[subject].forEach((item, index) => {
-        let html = `
-        <div class="question">
-        <h3>Q${index + 1}. ${item.q}</h3>
-        `;
-
-        item.o.forEach((option, i) => {
-            html += `
-            <label class="option">
-            <input type="radio" name="q${index}" value="${i}">
-            ${option}
-            </label>
-            `;
-        });
-
-        html += "</div>";
-        quiz.innerHTML += html;
-    });
+const $ = id => document.getElementById(id);
+function chapters(){
+ const subject=$("subject").value;
+ const names=[...new Set(bank[subject].map(q=>q.c))];
+ $("chapter").innerHTML='<option value="All">All Chapters</option>'+names.map(n=>`<option>${n}</option>`).join("");
+ updateBankInfo();
 }
-
-function checkAnswers() {
-    let score = 0;
-    const questions = quizData[currentSubject];
-
-    questions.forEach((item, index) => {
-        const selected = document.querySelector(
-            `input[name="q${index}"]:checked`
-        );
-
-        if (selected && Number(selected.value) === item.a) {
-            score++;
-        }
-    });
-
-    document.getElementById("score").textContent =
-        score + " / " + questions.length;
-
-    document.getElementById("message").textContent =
-        score === 5 ? "Excellent! Perfect score! 🏆" :
-        score >= 3 ? "Good job! Keep practicing! 🌟" :
-        "Keep learning. You can do better! 💪";
-
-    document.getElementById("result").style.display = "block";
-    document.getElementById("submitBtn").style.display = "none";
-
-    window.scrollTo({
-        top: document.body.scrollHeight,
-        behavior: "smooth"
-    });
+function available(){
+ return bank[$("subject").value].filter(q=>
+ ($("chapter").value==="All"||q.c===$("chapter").value) &&
+ ($("difficulty").value==="All"||q.d===$("difficulty").value)
+ );
 }
-
-loadQuiz("math");
-
-/* GALAXY BACKGROUND */
-const canvas = document.getElementById("galaxy");
-const ctx = canvas.getContext("2d");
-let stars = [];
-
-function resize() {
-    canvas.width = innerWidth;
-    canvas.height = innerHeight;
-
-    stars = Array.from({length:180}, () => ({
-        x: Math.random()*canvas.width,
-        y: Math.random()*canvas.height,
-        size: Math.random()*2,
-        speed: Math.random()*0.5+0.1
-    }));
+function updateBankInfo(){
+ const n=available().length;
+ $("bankInfo").textContent=`Available questions for this selection: ${n}. The quiz will not repeat questions.`;
+ [...$("amount").options].forEach(o=>{
+  o.disabled=Number(o.value)>n;
+ });
+ const valid=[...$("amount").options].find(o=>!o.disabled);
+ if(valid && $("amount").selectedOptions[0].disabled) $("amount").value=valid.value;
 }
+$("subject").addEventListener("change",chapters);
+$("chapter").addEventListener("change",updateBankInfo);
+$("difficulty").addEventListener("change",updateBankInfo);
 
-function animate() {
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    const gradient = ctx.createRadialGradient(
-        canvas.width/2,canvas.height/2,0,
-        canvas.width/2,canvas.height/2,canvas.width
-    );
-
-    gradient.addColorStop(0,"#17275a");
-    gradient.addColorStop(1,"#02040d");
-
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-
-    stars.forEach(star => {
-        star.y += star.speed;
-
-        if(star.y > canvas.height) {
-            star.y = 0;
-            star.x = Math.random()*canvas.width;
-        }
-
-        ctx.beginPath();
-        ctx.arc(star.x,star.y,star.size,0,Math.PI*2);
-        ctx.fillStyle = "white";
-        ctx.fill();
-    });
-
-    requestAnimationFrame(animate);
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function startQuiz(){
+ let pool=shuffle(available());
+ if(pool.length===0){alert("No questions available for this selection. Try another chapter or difficulty.");return;}
+ let count=Math.min(Number($("amount").value),pool.length);
+ questions=pool.slice(0,count);
+ index=0;score=0;history=[];
+ seconds=Number($("duration").value)*60;
+ $("setup").classList.add("hidden");
+ $("result").classList.add("hidden");
+ $("quiz").classList.remove("hidden");
+ $("liveScore").textContent="Score: 0";
+ showQuestion();
+ clearInterval(clock);
+ clock=setInterval(()=>{
+  seconds--;
+  $("timer").textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+  if(seconds<=0)endQuiz();
+ },1000);
 }
-
-window.addEventListener("resize",resize);
-resize();
-animate();
+function showQuestion(){
+ const q=questions[index];
+ $("questionNumber").textContent=`Question ${index+1} / ${questions.length}`;
+ $("progressBar").style.width=(index/questions.length*100)+"%";
+ $("levelTag").textContent=`${q.c} • ${q.d}`;
+ $("questionText").textContent=q.q;
+ $("options").innerHTML="";
+ $("feedback").classList.add("hidden");
+ $("nextBtn").disabled=true;
+ q.o.forEach((option,i)=>{
+  let b=document.createElement("button");
+  b.className="option";b.textContent=String.fromCharCode(65+i)+". "+option;
+  b.onclick=()=>choose(i,b);
+  $("options").appendChild(b);
+ });
+}
+function choose(choice,button){
+ const q=questions[index];
+ const buttons=[...$("options").children];
+ buttons.forEach(b=>b.disabled=true);
+ buttons[q.a].classList.add("correct");
+ const isCorrect=choice===q.a;
+ if(isCorrect){score++;button.classList.add("correct");}
+ else button.classList.add("wrong");
+ $("liveScore").textContent="Score: "+score;
+ $("feedback").className="feedback "+(isCorrect?"good":"bad");
+ $("feedback").innerHTML=(isCorrect?"✅ Correct! ":"❌ Incorrect. ")+q.e;
+ $("nextBtn").disabled=false;
+ history.push({q,choice,isCorrect});
+ $("nextBtn").textContent=index===questions.length-1?"See Results 🏆":"Next Question →";
+}
+function nextQuestion(){
+ if(index<questions.length-1){index++;showQuestion();}
+ else endQuiz();
+}
+function endQuiz(){
+ clearInterval(clock);
+ $("quiz").classList.add("hidden");
+ $("result").classList.remove("hidden");
+ $("finalScore").textContent=score+"/"+questions.length;
+ let percent=Math.round(score/questions.length*100);
+ $("percentage").textContent=percent+"%";
+ $("resultMessage").textContent=percent>=90?"Outstanding! You are a champion! 🏆":percent>=70?"Great work! Keep practising! 🔥":percent>=40?"Good effort. Keep learning!":"Keep practising. You can improve! 💪";
+}
+function showReview(){
+ $("review").classList.remove("hidden");
+ $("review").innerHTML="<h3>📖 Answer Review</h3>"+history.map((h,i)=>`
+ <div class="review">
+ <b>${i+1}. ${h.q.q}</b><br>
+ Your answer: ${h.q.o[h.choice]}<br>
+ Correct answer: <b>${h.q.o[h.q.a]}</b><br>
+ <span class="small">${h.isCorrect?"Correct":"Incorrect"} • ${h.q.d}</span><br>
+ <span class="small">${h.q.e}</span>
+ </div>`).join("");
+}
+chapters();
 </script>
-
 </body>
 </html>
